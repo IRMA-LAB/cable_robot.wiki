@@ -18,7 +18,7 @@ It is best to keep the configuration of the PC to its minimum, not adding video 
 
 First of all a basic Debian based operating system must be installed on the machine. For this project distribution only Ubuntu 16.04.3 LTS is supported and tested for. If you are already working on such platform you can skip this section. Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
 
-1. Go to https://www.ubuntu-it.org/download and download _Ubuntu 16.04.3 LTS_ image
+1. Go to https://www.ubuntu-it.org/download and download _Ubuntu 16.04.4 LTS_ image
 2. Create a bootable USB stick (for instance using [_Rufus_](https://rufus-usb.it.uptodown.com/windows) for Windows)
 3. Install the operating system alongside Microsoft Windows (it is necessary because the majority of drive systems has to be set up in a Windows based environment)
 4. Make sure to leave twice the RAM space as _swap area_ and to have only one additional partition as root `(/)`
@@ -67,12 +67,14 @@ To setup an EtherCAT Master application, please open a terminal and follow instr
 ```bash
 sudo -s
 apt install mercurial
-gedit /etc/mercurial/hgrc/hgrc
+gedit ~/hgrc
 ```
 And add the following lines:
 ```txt
 [extensions]
 mq =
+[ui]
+username = GrabLab <grab.lab@unibo.com>
 ```
 Save, exit and return to the open terminal:
 ```bash
@@ -88,14 +90,14 @@ In the same terminal, type:
 ```bash
 apt-get install dh-autoreconf
 ./bootstrap
-./configure --disable-8139too --enable-$(YOUR_PCI_DRIVER) --enable-generic
+./configure --disable-8139too --enable-$(YOUR_PCI_DRIVER) --enable-generic --enable-rtmutex
 ```
 where `$(YOUR_PCI_DRIVER)` needs to be replaced by your PCI driver. If you do not know which driver is installed on your machine, on a different terminal type `lshw -class network` and note down the _driver_ name as well as the _serial_ under the group descripted as `Ethernet interface`. Go back to the original terminal and type:
 ```bash
 make -j$(nproc)
 make modules -j$(nproc)
-make modules_install
 make install
+make modules_install
 ```
 Now the ethercat master is installed in ”/opt/etherlab” and has to be configured at application level. Therefore:
 ```bash
