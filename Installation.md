@@ -67,7 +67,7 @@ To setup an EtherCAT Master application, please open a terminal and follow instr
 ```bash
 sudo -s
 apt install mercurial
-gedit ~/hgrc
+gedit ~/.hgrc
 ```
 And add the following lines:
 ```txt
