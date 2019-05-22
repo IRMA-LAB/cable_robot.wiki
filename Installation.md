@@ -16,9 +16,9 @@ It is best to keep the configuration of the PC to its minimum, not adding video 
 
 ### Install Linux OS
 
-First of all a basic Debian based operating system must be installed on the machine. For this project distribution only Ubuntu 16.04.3 LTS is supported and tested for. If you are already working on such platform you can skip this section. Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
+First of all a basic Debian based operating system must be installed on the machine. For this project distribution only Ubuntu 16.04.4 LTS is supported and tested for. If you are already working on such platform you can skip this section. Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
 
-1. Go to https://www.ubuntu-it.org/download and download _Ubuntu 16.04.4 LTS_ image
+1. Download _Ubuntu 16.04.4 LTS_ image from [here](http://old-releases.ubuntu.com/releases/16.04.4/ubuntu-16.04.4-desktop-amd64.iso)
 2. Create a bootable USB stick (for instance using [_Rufus_](https://rufus-usb.it.uptodown.com/windows) for Windows)
 3. Install the operating system alongside Microsoft Windows (it is necessary because the majority of drive systems has to be set up in a Windows based environment)
 4. Make sure to leave twice the RAM space as _swap area_ and to have only one additional partition as root `(/)`
