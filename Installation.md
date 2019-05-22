@@ -28,7 +28,7 @@ Once Ubuntu is up and running, a real-time kernel must be installed.
 
 ### Install real-time kernel
 
-Some kernel version cannot be installed, depending on the Linux distribution used. For example, with Ubuntu 16.04.3 LTS only _4.x_ kernel can be used. One of the lastest stable release of the RT kernel is the _4.13.13_, which is employed here.
+Some kernel version cannot be installed, depending on the Linux distribution used. For example, with Ubuntu 16.04.4 LTS only _4.x_ kernel can be used. One of the lastest stable release of the RT kernel is the _4.13.13_, which is employed here.
 To obtain it, follow the instructions below:
 
 1. Go to https://www.kernel.org/pub/linux/kernel/v4.x/ and download _linux-4.13.13.tar.xz_ (use `CTRL+F` to quickly spot it);
