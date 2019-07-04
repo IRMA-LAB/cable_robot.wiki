@@ -90,7 +90,7 @@ In the same terminal, type:
 ```bash
 apt-get install dh-autoreconf
 ./bootstrap
-./configure --disable-8139too --enable-$(YOUR_PCI_DRIVER) --enable-generic --enable-rtmutex
+./configure --disable-8139too --enable-$(YOUR_PCI_DRIVER) --enable-generic --enable-rtmutex --disable-eoe
 ```
 where `$(YOUR_PCI_DRIVER)` needs to be replaced by your PCI driver. If you do not know which driver is installed on your machine, on a different terminal type `lshw -class network` and note down the _driver_ name as well as the _serial_ under the group descripted as `Ethernet interface`. Go back to the original terminal and type:
 ```bash
