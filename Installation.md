@@ -98,7 +98,7 @@ Due to a bug in the patched version of the modules, you need to manually fix an 
 ```bash
 gedit master/slave.h
 ```
-And remove lines ... (the #ifdef commands), save and close the editor.
+And remove lines 286 and 288 (the #ifdef commands), save and close the editor.
 Now you can proceed to the build step. In the same terminal, type:
 ```bash
 make -j$(nproc)
