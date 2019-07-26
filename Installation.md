@@ -42,7 +42,7 @@ cd linux-4.13.13
 xzcat ../patch-4.13.13-rt5.patch.xz | patch -p1
 cp /boot/config-$(uname -r) .config
 yes "" | make oldconfig
-sudo apt-get install libncurses-dev libssl-dev
+sudo apt-get install libncurses-dev libssl-dev libelf-dev
 make menuconfig
 ```
 In the DOS-stlye window you are prompted to, use the keyboard to navigate to `Processor type and features` -> `Preemption Model` and select `Fully Preemptible Kernel (RT)`. Then save and exit.
