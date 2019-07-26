@@ -92,7 +92,14 @@ apt-get install dh-autoreconf
 ./bootstrap
 ./configure --disable-8139too --enable-$(YOUR_PCI_DRIVER) --enable-generic --enable-rtmutex --disable-eoe
 ```
-where `$(YOUR_PCI_DRIVER)` needs to be replaced by your PCI driver. If you do not know which driver is installed on your machine, on a different terminal type `lshw -class network` and note down the _driver_ name as well as the _serial_ under the group descripted as `Ethernet interface`. Go back to the original terminal and type:
+where `$(YOUR_PCI_DRIVER)` needs to be replaced by your PCI driver. If you do not know which driver is installed on your machine, on a different terminal type `lshw -class network` and note down the _driver_ name as well as the _serial_ under the group descripted as `Ethernet interface`. 
+
+Due to a bug in the patched version of the modules, you need to manually fix an header file in the source code of etherlab. In particular, go back to the original terminal and type:
+```bash
+gedit master/slave.h
+```
+And remove lines ... (the #ifdef commands), save and close the editor.
+Now you can proceed to the build step. In the same terminal, type:
 ```bash
 make -j$(nproc)
 make modules -j$(nproc)
@@ -128,3 +135,16 @@ ln -s /opt/etherlab/bin/ethercat /usr/local/bin/ethercat
 ```
 
 At this point, if you reboot the PC, at startup of the real-time kernel the EtherCAT master will be automatically loaded, so that it can be used right away by any application. If for any reason you are not using e1000e as the ethercat communication port, but the r8169 one, you might experience the failure of the driver to load at boot. This is still an unresolved issue by the developers but a pretty easy workaround is to shut down the PC and unplug it from its power cord: in this way the LAN card is initialized again and will work properly next time you boot with the real-time kernel.
+
+## Install dependencies and additional external libraries
+
+In order to compile you also need the following packages:
+```bash
+sudo apt-get install libgl1-mesa-dev
+```
+
+To be able to read camera streams and implement vision-based algorithms, we make use of [OpenCV](https://opencv.org/about/) open source library.
+Please follow [this](http://eyyuptemlioglu.blogspot.com/2017/07/opencv-installation-on-ubuntu-16.html) tutorial to install it up to **Step 8**, but before **Step 5** move the _opencv_ directory in the following location (you will need to prepend `sudo` to the commands on terminal in the successive steps):
+```bash
+sudo mv ~/Downloads/opencv-x.x.x /usr/local/lib/
+```
