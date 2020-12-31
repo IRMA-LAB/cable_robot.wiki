@@ -1,4 +1,4 @@
-This page is mostly copy/paste from [this page](https://github.com/UNIBO-GRABLab/cable_robot/wiki/Installation) but accounts for some variations necessary to compile a real-time Linux kernel under version 5.xx, and to run the EtherCAT Master under the same version. Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
+This page is mostly copy/paste from the [Installation](https://github.com/UNIBO-GRABLab/cable_robot/wiki/Installation) page but accounts for some variations necessary to compile a real-time Linux kernel under version 5.xx, and to run the EtherCAT Master under the same version. Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
 
 ### Install Linux OS
 
