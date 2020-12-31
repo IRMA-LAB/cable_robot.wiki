@@ -1,26 +1,26 @@
 ## Installation
 
-Follow these instructions thoroughly to get you a copy of the project up and running on your local machine for development and testing purposes. Please contact a maintaner if you incur any trouble.
+Follow these instructions thoroughly to get you a copy of the project up and running on your local machine for development and testing purposes. Please contact a maintainer if you incur any trouble.
 
 ### Prerequisites
 
 - A PC case with at least one USB 2.0 port
 - A power supply unit; better use low power ones with high efficiency (more stable voltage and faster response)
 - A 6th or 7th Intel CPU
-- Any recent standard or micro ATX motherboard compatible with the processor. Recent test demonstrated that the most simple choice would be one with and integrated network card using e1000e driver, but it is not mandatory
+- Any recent standard or micro ATX motherboard compatible with the processor. A recent test demonstrated that the most simple choice would be one with and integrated network card using e1000e driver, but it is not mandatory
 - At least 16 GB of the fastest RAM compatible with the CPU and motherboard
-- a PCIe network card with at least one ethernet port. It is important that at least one between the integrated network card and the PCIe one is based on one these drivers: 8139too, e1000, e100, r8169, e1000e. Usually the modern Intel integrated network card are based on e1000e but it is necessary to check. If an integrated network card with e1000e driver is embedded onto the motherboard, a r8169 lan card must be chosen
-- It is **strongly** recommended to use the r8169 LAN card as internet port and the e1000e one as the ethercat port due to some minor compatibility issue with newer Linux kernel and EtherLab software, that need to be installed next
+- a PCIe network card with at least one ethernet port. It is important that at least one between the integrated network card and the PCIe one is based on one of these drivers: 8139too, e1000, e100, r8169, e1000e. Usually, the modern Intel integrated network cards are based on e1000e but it is necessary to check. If an integrated network card with e1000e driver is embedded onto the motherboard, an r8169 lan card must be chosen
+- It is **strongly** recommended to use the r8169 LAN card as the internet port and the e1000e one as the EtherCAT port due to some minor compatibility issue with newer Linux kernels and EtherLab software, that need to be installed next
 
-It is best to keep the configuration of the PC to its minimum, not adding video card or any other PCI card, if it is not crucial to the application.
+It is best to keep the configuration of the PC to its minimum, not adding a video card or any other PCI card, if it is not crucial to the application.
 
 ### Install Linux OS
 
-First of all a basic Debian based operating system must be installed on the machine. For this project distribution, Ubuntu 16.04.4 LTS is fully supported and tested for. If you are already working on such platform you can skip this section, and if you have some hardware constraints (such as post-2018 hardware) please follow the guide at [this page](https://github.com/UNIBO-GRABLab/cable_robot/wiki/Compatibility-with-kernel-5.xx). Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
+First of all, a basic Debian based operating system must be installed on the machine. For this project distribution, Ubuntu 16.04.4 LTS is fully supported and tested for. If you are already working on such a platform you can skip this section, and if you have some hardware constraints (such as post-2018 hardware) please follow the guide on [this page](https://github.com/UNIBO-GRABLab/cable_robot/wiki/Compatibility-with-kernel-5.xx). Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
 
 1. Download _Ubuntu 16.04.4 LTS_ image from [here](http://old-releases.ubuntu.com/releases/16.04.4/ubuntu-16.04.4-desktop-amd64.iso)
 2. Create a bootable USB stick (for instance using [_Rufus_](https://rufus-usb.it.uptodown.com/windows) for Windows)
-3. Install the operating system alongside Microsoft Windows (it is necessary because the majority of drive systems has to be set up in a Windows based environment)
+3. Install the operating system alongside Microsoft Windows (it is necessary because the majority of drive systems has to be set up in a Windows-based environment)
 4. Make sure to leave twice the RAM space as _swap area_ and to have only one additional partition as root `(/)`
 5. Download all the necessary updates during installation (better having wired ethernet connection)
 
@@ -28,7 +28,7 @@ Once Ubuntu is up and running, a real-time kernel must be installed.
 
 ### Install real-time kernel
 
-Some kernel version cannot be installed, depending on the Linux distribution used. For example, with Ubuntu 16.04.4 LTS only _4.x_ kernel can be used. One of the lastest stable release of the RT kernel is the _4.13.13_, which is employed here.
+Some kernel versions cannot be installed, depending on the Linux distribution used. For example, with Ubuntu 16.04.4 LTS only _4.x_ kernel can be used. One of the latest stable releases of the RT kernel is the _4.13.13_, which is employed here.
 To obtain it, follow the instructions below:
 
 1. Go to https://www.kernel.org/pub/linux/kernel/v4.x/ and download _linux-4.13.13.tar.xz_ (use `CTRL+F` to quickly spot it);
@@ -36,7 +36,7 @@ To obtain it, follow the instructions below:
 3. Open a terminal and execute the following commands:
 
 ```bash
-cd Download
+cd Downloads
 tar xf linux-4.13.13.tar.xz
 cd linux-4.13.13
 xzcat ../patch-4.13.13-rt5.patch.xz | patch -p1
@@ -45,19 +45,19 @@ yes "" | make oldconfig
 sudo apt-get install libncurses-dev libssl-dev libelf-dev
 make menuconfig
 ```
-In the DOS-stlye window you are prompted to, use the keyboard to navigate to `Processor type and features` -> `Preemption Model` and select `Fully Preemptible Kernel (RT)`. Then save and exit.
+In the DOS-style window, you are prompted to, use the keyboard to navigate to `Processor type and features` -> `Preemption Model` and select `Fully Preemptible Kernel (RT)`. Then save and exit.
 
 Next, conclude the installation by compiling the kernel as follows (it will take some minutes):
 
 ```bash
-make -j$(nproc)
 make modules -j$(nproc)
+make -j$(nproc)
 sudo make modules_install
 sudo make install
 sudo update-grub
 ```
 
-Now you should be able to boot with the newly installed real-time kernel by using advanced option in the grub at start-up. As far as the user is concerned, some minor lagging in the monitor might be experience but it is normal. To test the kernel
+Now you should be able to boot with the newly installed real-time kernel by using the advanced option in the grub at start-up. As far as the user is concerned, some minor lagging in the monitor might be experienced but it is normal. To test the kernel
 and getting an idea of how a real-time application is set up, https://wiki.linuxfoundation.org/realtime/start can be consulted.
 
 ### Install EtherCAT Master
