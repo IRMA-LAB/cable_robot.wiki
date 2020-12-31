@@ -16,7 +16,7 @@ It is best to keep the configuration of the PC to its minimum, not adding video 
 
 ### Install Linux OS
 
-First of all a basic Debian based operating system must be installed on the machine. For this project distribution, Ubuntu 16.04.4 LTS is fully supported and tested for. If you are already working on such platform you can skip this section, and if you have some hardware constraints (such as post-2018 hardware) please follow the guide at [this page](https://github.com/UNIBO-GRABLab/cable_robot/wiki/Installation-for-kernel-5.xx). Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
+First of all a basic Debian based operating system must be installed on the machine. For this project distribution, Ubuntu 16.04.4 LTS is fully supported and tested for. If you are already working on such platform you can skip this section, and if you have some hardware constraints (such as post-2018 hardware) please follow the guide at [this page](https://github.com/UNIBO-GRABLab/cable_robot/wiki/Compatibility-with-kernel-5.xx). Please note that since RT features are required for this application, it is not recommended to run Linux on a virtual machine.
 
 1. Download _Ubuntu 16.04.4 LTS_ image from [here](http://old-releases.ubuntu.com/releases/16.04.4/ubuntu-16.04.4-desktop-amd64.iso)
 2. Create a bootable USB stick (for instance using [_Rufus_](https://rufus-usb.it.uptodown.com/windows) for Windows)
