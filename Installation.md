@@ -62,7 +62,7 @@ and getting an idea of how a real-time application is set up, https://wiki.linux
 
 ### Install EtherCAT Master
 
-To setup an EtherCAT Master application, please open a terminal and follow instructions below. Further information can be found at original source at https://sourceforge.net/u/uecasm/etherlab-patches/ci/tip/tree/.
+To set up an EtherCAT Master application, please open a terminal and follow the instructions below. Further information can be found at original source at https://sourceforge.net/u/uecasm/etherlab-patches/ci/tip/tree/.
 
 ```bash
 sudo -s
@@ -76,7 +76,7 @@ mq =
 [ui]
 username = GrabLab <grab.lab@unibo.com>
 ```
-Save, exit and return to the open terminal:
+Save, exit, and return to the open terminal:
 ```bash
 cd /usr/src
 hg clone -u 33b922ec1871 http://hg.code.sf.net/p/etherlabmaster/code etherlab
@@ -84,7 +84,7 @@ hg clone http://hg.code.sf.net/u/uecasm/etherlab-patches etherlab/.hg/patches
 cd etherlab
 hg qpush -a
 ```
-At this point we retrieved the source code of EtherCAT master and patched it so that it is compatible with newer kernel version, up to 4.13.13, and the relative network card drivers. We have now to configure the source code so that it builds according to our needs (among several available configuration, we will use the _fully-preemptible_ one with dedicated network devices and drivers, see https://www.etherlab.org/en/ethercat/index.php for the details).
+At this point, we retrieved the source code of EtherCAT master and patched it so that it is compatible with newer kernel versions, up to 4.19, and the relative network card drivers. We have now to configure the source code so that it builds according to our needs (among several available configurations, we will use the _fully-preemptible_ one with dedicated network devices and drivers, see https://www.etherlab.org/en/ethercat/index.php for the details).
 
 In the same terminal, type:
 ```bash
@@ -92,19 +92,19 @@ apt-get install dh-autoreconf
 ./bootstrap
 ./configure --disable-8139too --enable-$(YOUR_PCI_DRIVER) --enable-generic --enable-rtmutex --disable-eoe
 ```
-where `$(YOUR_PCI_DRIVER)` needs to be replaced by your PCI driver. If you do not know which driver is installed on your machine, on a different terminal type `lshw -class network` and note down the _driver_ name as well as the _serial_ under the group descripted as `Ethernet interface`. 
+where `$(YOUR_PCI_DRIVER)` needs to be replaced by your PCI driver. If you do not know which driver is installed on your machine, on a different terminal type `lshw -class network` and note down the _driver_ name as well as the _serial_ under the group described as `Ethernet interface`. 
 
-Due to a bug in the patched version of the modules, you need to manually fix an header file in the source code of etherlab. In particular, go back to the original terminal and type:
+Due to a bug in the patched version of the modules, you need to manually fix a header file in the source code of Etherlab. In particular, go back to the original terminal and type:
 ```bash
 gedit master/slave.h
 ```
 And remove lines 286 and 288 (the #ifdef commands), save and close the editor.
 Now you can proceed to the build step. In the same terminal, type:
 ```bash
-make -j$(nproc)
 make modules -j$(nproc)
-make install
+make -j$(nproc)
 make modules_install
+make install
 ```
 Now the ethercat master is installed in ”/opt/etherlab” and has to be configured at application level. Therefore:
 ```bash
@@ -134,7 +134,7 @@ Additional commmand line tools can be installed by creating the following link:
 ln -s /opt/etherlab/bin/ethercat /usr/local/bin/ethercat
 ```
 
-At this point, if you reboot the PC, at startup of the real-time kernel the EtherCAT master will be automatically loaded, so that it can be used right away by any application. If for any reason you are not using e1000e as the ethercat communication port, but the r8169 one, you might experience the failure of the driver to load at boot. This is still an unresolved issue by the developers but a pretty easy workaround is to shut down the PC and unplug it from its power cord: in this way the LAN card is initialized again and will work properly next time you boot with the real-time kernel.
+At this point, if you reboot the PC, at the startup of the real-time kernel the EtherCAT master will be automatically loaded, so that it can be used right away by any application. If for any reason you are not using e1000e as the Ethercat communication port, but the r8169 one, you might experience the failure of the driver to load at boot. This is still an unresolved issue by the developers but a pretty easy workaround is to shut down the PC and unplug it from its power cord: in this way the LAN card is initialized again and will work properly next time you boot with the real-time kernel.
 
 ## Install dependencies and additional external libraries
 
