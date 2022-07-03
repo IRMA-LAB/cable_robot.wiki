@@ -15,7 +15,7 @@ Some kernel versions cannot be installed, if you are running ubuntu 20.xx. For e
 To obtain it, follow the instructions below:
 
 1. Download _linux-5.10.120.tar.xz_ [here](https://mirrors.edge.kernel.org/pub/linux/kernel/v5.x/linux-5.10.120.tar.xz);
-2. Download the real-time patch _patch-5.10.120-rt70.patch.xz_ [here](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/patch-5.10.120-rt70.patch.xz) and download _patch-5.4.84-rt47.patch.xz_ (it may be in [older] (https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/older/));
+2. Download the real-time patch _patch-5.10.120-rt70.patch.xz_ [here](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/patch-5.10.120-rt70.patch.xz) and download _patch-5.4.84-rt47.patch.xz_ (it may be in [older](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/older/) );
 3. Open a terminal and execute the following commands:
 
 ```bash
