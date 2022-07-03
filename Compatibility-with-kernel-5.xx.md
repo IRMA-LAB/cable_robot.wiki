@@ -15,18 +15,18 @@ Some kernel versions cannot be installed, if you are running ubuntu 20.xx. For e
 To obtain it, follow the instructions below:
 
 1. Download _linux-5.10.120.tar.xz_ [here](https://mirrors.edge.kernel.org/pub/linux/kernel/v5.x/linux-5.10.120.tar.xz);
-2. Download the real-time patch _patch-5.10.120-rt70.patch.xz_ [here](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/patch-5.10.120-rt70.patch.xz) and download _patch-5.4.84-rt47.patch.xz_ (it may be in [older](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/older/) );
+2. Download the real-time patch _patch-5.10.120-rt70.patch.xz_ [here](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/patch-5.10.120-rt70.patch.xz) and download _patch-5.4.84-rt47.patch.xz_ (it may be in [older](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/older/) folder);
 3. Open a terminal and execute the following commands:
 
 ```bash
 cd Downloads
-tar xf linux-5.4.84.tar.xz
-cd linux-5.4.84
-xzcat ../patch-5.4.84-rt47.patch.xz | patch -p1
+tar xf linux-5.10.120.tar.xz
+cd linux-5.10.120
+xzcat ../patch-5.10.120-rt70.patch.xz | patch -p1
 cp /boot/config-$(uname -r) .config
 sudo apt install flex bison
-yes "" | make oldconfig
 sudo apt-get install libncurses-dev libssl-dev libelf-dev
+yes "" | make oldconfig
 make menuconfig
 ```
 
@@ -39,7 +39,7 @@ make modules -j$(nproc)
 make -j$(nproc)
 sudo make modules_install
 sudo make install
-cd /lib/modules/5.4.84-rt47
+cd /lib/modules/5.10.120
 sudo find . -name *.ko -exec strip --strip-unneeded {} +
 sudo gedit /etc/initramfs-tools/initramfs.conf
 ```
@@ -57,57 +57,25 @@ and getting an idea of how a real-time application is set up, https://wiki.linux
 
 ### Install EtherCAT Master
 
-To set up an EtherCAT Master application, please open a terminal and follow the instructions below. Further information can be found at original source at https://sourceforge.net/u/uecasm/etherlab-patches/ci/tip/tree/.
-
+To set up an EtherCAT Master application, please open a terminal and follow the instructions below. Depending on your target system, you'll need to clone a different branch of the etherlab repository. As a rule of thumb, if you are using a desktop PC with an Intel processor, you should have an Intel network card available, whereas if you are using a modern laptop, Realtek network cards are more common. Anyway, open a terminal to find out
 ```bash
-sudo -s
-apt install mercurial
-gedit ~/.hgrc
+sudo lshw -class network
 ```
-And add the following lines:
-```txt
-[extensions]
-mq =
-[ui]
-username = GrabLab <grab.lab@unibo.com>
-```
+and see if your network interface is using e1000e or r8169 driver. In the first case, you need to clone [this](https://gitlab.com/etherlab.org/ethercat/-/archive/e1000e-5.10/ethercat-e1000e-5.10.zip) repository, otherwise [this](https://gitlab.com/etherlab.org/ethercat/-/archive/realtek-5.10/ethercat-realtek-5.10.zip) one.
 
-Save, exit, and return to the open terminal:
-```bash
-cd /usr/src
-hg clone -u 33b922ec1871 http://hg.code.sf.net/p/etherlabmaster/code etherlab
-hg clone http://hg.code.sf.net/u/uecasm/etherlab-patches etherlab/.hg/patches
-cd etherlab
-hg qpush -a
-```
-At this point, we retrieved the source code of EtherCAT master and patched it so that it is compatible with newer kernel versions, up to 4.19, and the relative network card drivers. We have now to configure the source code so that it builds according to our needs (among several available configurations, we will use the _fully-preemptible_ one with generic network devices and drivers, since there is no patch for network drivers for 5.xx kernels).
 
-In the same terminal, type:
+Unzip it, and enter the directory. Locally open a terminal and type:
 ```bash
 apt-get install dh-autoreconf
 ./bootstrap
-./configure --disable-8139too --enable-generic --enable-rtmutex --disable-eoe --prefix=/opt/etherlab
 ```
-The current version of Ethercat Master is not fully compatible with kernel 5.xx, so we have to do some minor patch ourselves.
-In particular, go back to the original terminal and type:
+and depending on your network driver
 ```bash
-gedit /usr/src/etherlab/master/cdev.c
+./configure --disable-8139too --enable-generic --enable-e1000e --disable-eoe --prefix=/opt/etherlab
 ```
-Go to lines 65 and 259 and substitute `static int eccdev_vma_fault(` with `static unsigned int eccdev_vma_fault(`.
-
-Then, go back to the original terminal and type:
+or
 ```bash
-gedit /usr/src/etherlab/master/device.c
-```
-Go to line 60 and add the following lines: 
-```
-void do_gettimeofday(struct timeval *tv)
-{
-struct timespec64 ts;
-ktime_get_real_ts64(&ts);
-tv->tv_sec = ts.tv_sec;
-tv->tv_usec = ts.tv_nsec;
-}
+./configure --disable-8139too --enable-generic --enable-r8169 --disable-eoe --prefix=/opt/etherlab
 ```
 
 Now you can proceed to the build step. In the same terminal, type:
@@ -127,11 +95,17 @@ ln -s /opt/etherlab/etc/init.d/ethercat /etc/init.d/ethercat
 chmod +x /etc/init.d/ethercat
 systemctl enable ethercat
 ```
+The "systemctl enable" command should start the ethercat process at every kernel boot, but it is a recent feature of kernel 5.xx and may not work all the time (meaning, I have not figured it out yet ;), please let me know if you do!).
 Now you have to find the serial of the ethernet port you are going to attach your ethercat devices. To do so, on a different terminal, type `lshw -class network` and note down the _serial_ under the group described as `Ethernet interface`.
 Then, in the original terminal, open "/etc/sysconfig/ethercat" (for instance with _gedit_) and edit it with the previously noted information:
 ```txt
 MASTER0_DEVICE="$(YOUR_PCI_SERIAL)"
-DEVICE_MODULES="generic"
+DEVICE_MODULES="e1000e"
+```
+or
+```txt
+MASTER0_DEVICE="$(YOUR_PCI_SERIAL)"
+DEVICE_MODULES="r8169"
 ```
 
 Now we are good to go and we can test if the master can work properly with:
