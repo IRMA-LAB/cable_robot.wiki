@@ -2,21 +2,20 @@ This page is mostly copy/paste from the [Installation](https://github.com/UNIBO-
 
 ### Install Linux OS
 
-1. Download _Ubuntu 20.04.1 LTS_ image from [here](http://releases.ubuntu.com/releases/focal/ubuntu-20.04.1-desktop-amd64.iso)
+1. Download _Ubuntu 20.04.1 LTS_ image from [here](http://old-releases.ubuntu.com/releases/20.04.1/ubuntu-20.04.1-desktop-amd64.iso)
 2. Create a bootable USB stick (for instance using [_Rufus_](https://rufus-usb.it.uptodown.com/windows) for Windows)
 3. Install the operating system alongside Microsoft Windows (it is necessary because the majority of drive systems has to be set up in a Windows-based environment)
-4. Make sure to leave twice the RAM space as _swap area_ and to have only one additional partition as root `(/)`
-5. Download all the necessary updates during installation (better having wired ethernet connection)
+4. Download all the necessary updates during installation (better having wired ethernet connection)
 
 Once Ubuntu is up and running, a real-time kernel must be installed.
 
 ### Install real-time kernel
 
-Some kernel versions cannot be installed, if you are running ubuntu 20.xx. For example, with Ubuntu 20.04.1 LTS only _5.xx_ kernels can be used. One of the latest stable releases of the RT kernel is the _5.4.84_, which is employed here.
+Some kernel versions cannot be installed, if you are running ubuntu 20.xx. For example, with Ubuntu 20.04.1 LTS only _5.xx_ kernels can be used. One of the latest stable releases of the RT kernel is the _5.10.120_, which is employed here.
 To obtain it, follow the instructions below:
 
-1. Go [here](https://mirrors.edge.kernel.org/pub/linux/kernel/v5.x/) and download _linux-5.4.84.tar.xz_ (use `CTRL+F` to quickly spot it);
-2. Go [here](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.4/) and download _patch-5.4.84-rt47.patch.xz_ (it may be in `older/`);
+1. Download _linux-5.10.120.tar.xz_ [here](https://mirrors.edge.kernel.org/pub/linux/kernel/v5.x/linux-5.10.120.tar.xz);
+2. Download the real-time patch _patch-5.10.120-rt70.patch.xz_ [here](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/patch-5.10.120-rt70.patch.xz) and download _patch-5.4.84-rt47.patch.xz_ (it may be in [`older/`] (https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/older/));
 3. Open a terminal and execute the following commands:
 
 ```bash
